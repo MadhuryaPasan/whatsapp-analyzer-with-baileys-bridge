@@ -25,11 +25,12 @@ npm.cmd --version
 From the project folder, install dependencies
 
 ~~~powershell
+
 uv python install 3.13
 uv sync
-Set-Location baileys-bridge
+cd baileys-bridge
 npm.cmd ci
-Set-Location ..
+cd ..
 ~~~
 
 `uv sync` uses the Python dependency lockfile `uv.lock`. `npm.cmd ci` installs Baileys and the other Node dependencies from `baileys-bridge/package-lock.json`. Both commands create local dependency environments.
@@ -47,7 +48,7 @@ uv run python main.py
 In a second terminal, start the bridge from the same project folder.
 
 ```powershell
-Set-Location baileys-bridge
+cd baileys-bridge
 npm.cmd ci
 npm.cmd start
 ```

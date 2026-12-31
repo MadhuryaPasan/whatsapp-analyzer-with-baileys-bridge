@@ -25,11 +25,12 @@ npm.cmd --version
 From the project folder, install the Python and Node dependencies
 
 ~~~powershell
+
 uv python install 3.13
 uv sync
-Set-Location baileys-bridge
+cd baileys-bridge
 npm.cmd ci
-Set-Location ..
+cd ..
 ~~~
 
 uv uses `pyproject.toml` and `uv.lock`. npm uses `baileys-bridge/package.json` and `package-lock.json`, including the `baileys` dependency. Run `npm.cmd ci` again when setting up a fresh checkout.
@@ -89,7 +90,7 @@ Platform for production use and follow its messaging policies.
 Start FastAPI in one terminal using `uv run python main.py`.
 In a second terminal, from the project folder, run
 
-    Set-Location baileys-bridge
+    cd baileys-bridge
     npm.cmd ci
     npm.cmd start
 
